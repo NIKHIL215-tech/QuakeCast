@@ -6,9 +6,7 @@ QuakeCast is a React + Vite earthquake dashboard for exploring recent seismic ac
 
 Use the live app here:
 
-[https://nikhil215-tech.github.io/QuakeCast/](https://nikhil215-tech.github.io/QuakeCast/)
-
-If the link is not live yet, enable GitHub Pages in the repository settings by selecting `Settings -> Pages -> Source: GitHub Actions`.
+[https://quakecast-nikhil215-tech.vercel.app/](https://quakecast-nikhil215-tech.vercel.app/)
 
 ## How To Use
 

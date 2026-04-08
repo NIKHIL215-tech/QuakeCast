@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Use the repository name as the production base path for GitHub Pages.
+const shouldUseGithubPagesBase = process.env.GITHUB_ACTIONS === 'true'
+
+// Keep the app deployable on both Vercel and GitHub Pages.
 export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: command === 'build' ? '/QuakeCast/' : '/',
+  base: command === 'build' && shouldUseGithubPagesBase ? '/QuakeCast/' : '/',
   build: {
     target: 'esnext',
   },

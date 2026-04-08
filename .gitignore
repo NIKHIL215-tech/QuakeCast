@@ -5,3 +5,5 @@ dist
 build_log.txt
 test-browser.js
 .qodo
+
+.vercel
