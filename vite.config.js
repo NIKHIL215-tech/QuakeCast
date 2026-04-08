@@ -1,10 +1,11 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vitejs.dev/config/
-export default defineConfig({
+// Use the repository name as the production base path for GitHub Pages.
+export default defineConfig(({ command }) => ({
   plugins: [react()],
+  base: command === 'build' ? '/QuakeCast/' : '/',
   build: {
     target: 'esnext',
-  }
-})
+  },
+}))

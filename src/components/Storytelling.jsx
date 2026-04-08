@@ -1,7 +1,7 @@
 import React from 'react';
 import { Info, BarChart3, PieChart, Activity } from 'lucide-react';
 
-const Storytelling = ({ data }) => {
+const Storytelling = ({ data, onToggleRiskMap, showRiskMap, onOpenHistorical, showMajorPlatesOnly, onToggleMajorPlates }) => {
   if (!data || data.length === 0) return null;
 
   // Magnitude categories
@@ -52,23 +52,31 @@ const Storytelling = ({ data }) => {
         {/* Story Section */}
         <div style={{ gridColumn: 'span 2', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div className="card" style={{ flex: 1, background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)', color: 'white', position: 'relative', overflow: 'hidden' }}>
-            <Activity style={{ position: 'absolute', right: '-20px', bottom: '-20px', width: '200px', height: '200px', opacity: 0.1, color: 'white' }} />
+            <Activity style={{ position: 'absolute', right: '-20px', bottom: '-20px', width: '200px', height: '200px', opacity: 0.1, color: 'white', pointerEvents: 'none' }} />
             <h3 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '0.5rem' }}>The Tectonic Story</h3>
             <p style={{ fontSize: '0.875rem', opacity: 0.9, lineHeight: 1.6, maxWidth: '80%' }}>
               In the last 24 hours, the global seismic network recorded {total} events. 
               The most significant activity occurred near {data.sort((a,b) => b.properties.mag - a.properties.mag)[0]?.properties.place}, 
               highlighting the ongoing movement of major tectonic plates. Monitor these trends to understand our planet's pulse.
             </p>
-            <div style={{ marginTop: '1.5rem', display: 'flex', gap: '1rem' }}>
+            <div style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <button 
-                onClick={() => window.open('https://earthquake.usgs.gov/hazards/', '_blank')}
-                style={{ background: 'white', color: 'var(--accent-primary)', border: 'none', padding: '0.5rem 1rem', borderRadius: '0.5rem', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer' }}
+                onClick={onToggleRiskMap}
+                style={{ background: showRiskMap ? 'var(--accent-warning)' : 'white', color: showRiskMap ? 'white' : 'var(--accent-primary)', border: 'none', padding: '0.5rem 1rem', borderRadius: '0.5rem', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer', transition: 'all 0.2s' }}
               >
-                View Risk Maps
+                {showRiskMap ? 'Hide Risk Maps' : 'View Risk Maps'}
               </button>
+              {showRiskMap && (
+                <button 
+                  onClick={onToggleMajorPlates}
+                  style={{ background: showMajorPlatesOnly ? 'rgba(255,100,100,0.8)' : 'rgba(255,255,255,0.2)', color: 'white', border: '1px solid rgba(255,255,255,0.3)', padding: '0.5rem 1rem', borderRadius: '0.5rem', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer', transition: 'all 0.2s' }}
+                >
+                  {showMajorPlatesOnly ? 'Showing Major Lines' : 'Filter Major Plates'}
+                </button>
+              )}
               <button 
-                onClick={() => window.open('https://earthquake.usgs.gov/earthquakes/search/', '_blank')}
-                style={{ background: 'rgba(255,255,255,0.2)', color: 'white', border: '1px solid rgba(255,255,255,0.3)', padding: '0.5rem 1rem', borderRadius: '0.5rem', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer' }}
+                onClick={onOpenHistorical}
+                style={{ background: 'rgba(255,255,255,0.2)', color: 'white', border: '1px solid rgba(255,255,255,0.3)', padding: '0.5rem 1rem', borderRadius: '0.5rem', fontWeight: 700, fontSize: '0.75rem', cursor: 'pointer', marginLeft: 'auto' }}
               >
                 Historical Comparison
               </button>

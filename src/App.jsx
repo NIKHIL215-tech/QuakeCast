@@ -7,6 +7,7 @@ import EarthquakeList from './components/EarthquakeList';
 import { fetchAllDay } from './services/api';
 
 import Storytelling from './components/Storytelling';
+import HistoricalModal from './components/HistoricalModal';
 
 function App() {
   const [data, setData] = useState([]);
@@ -14,6 +15,9 @@ function App() {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [lastUpdated, setLastUpdated] = useState('');
   const [loading, setLoading] = useState(true);
+  const [showRiskMap, setShowRiskMap] = useState(false);
+  const [showMajorPlatesOnly, setShowMajorPlatesOnly] = useState(false);
+  const [showHistorical, setShowHistorical] = useState(false);
 
   const loadData = async () => {
     setLoading(true);
@@ -51,9 +55,9 @@ function App() {
             </div>
           ) : (
             viewMode === '3d' ? (
-              <GlobeView data={data} onEventSelect={setSelectedEvent} />
+              <GlobeView data={data} onEventSelect={setSelectedEvent} showRiskMap={showRiskMap} showMajorPlatesOnly={showMajorPlatesOnly} />
             ) : (
-              <MapView data={data} onEventSelect={setSelectedEvent} />
+              <MapView data={data} onEventSelect={setSelectedEvent} showRiskMap={showRiskMap} showMajorPlatesOnly={showMajorPlatesOnly} />
             )
           )}
         </div>
@@ -67,7 +71,16 @@ function App() {
         </div>
       </main>
 
-      <Storytelling data={data} />
+      <Storytelling 
+        data={data} 
+        showRiskMap={showRiskMap}
+        showMajorPlatesOnly={showMajorPlatesOnly}
+        onToggleRiskMap={() => setShowRiskMap(!showRiskMap)}
+        onToggleMajorPlates={() => setShowMajorPlatesOnly(!showMajorPlatesOnly)}
+        onOpenHistorical={() => setShowHistorical(true)}
+      />
+
+      {showHistorical && <HistoricalModal onClose={() => setShowHistorical(false)} />}
 
       {/* Footer */}
       <footer style={{ 
